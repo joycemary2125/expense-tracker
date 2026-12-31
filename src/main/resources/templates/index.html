@@ -34,7 +34,8 @@
         <!-- Add Expense Form -->
         <section class="card">
             <h2>Add New Expense</h2>
-            <form th:action="@{/add}" method="post" class="expense-form">
+            <p id="formError" class="form-error" style="display: none;"></p>
+            <form th:action="@{/add}" method="post" class="expense-form" novalidate>
                 <div class="form-group">
                     <label for="title">Title</label>
                     <input type="text" id="title" name="title" placeholder="e.g., Lunch, Bus ticket" required maxlength="100">
@@ -63,6 +64,12 @@
             </form>
         </section>
 
+        <!-- Category Spending Chart (Built automatically with JavaScript) -->
+        <section class="card" id="chartSection" style="display: none;">
+            <h2>Spending by Category</h2>
+            <div id="categoryChart" class="chart-container"></div>
+        </section>
+
         <!-- Expense List -->
         <section class="card">
             <div class="list-header">
@@ -75,6 +82,12 @@
                        th:text="${cat}"
                        th:class="${selectedCategory == cat} ? 'filter-chip active' : 'filter-chip'">Category</a>
                 </div>
+            </div>
+
+            <!-- Live Search Bar (Powered by JavaScript) -->
+            <div class="search-wrapper" th:if="${!#lists.isEmpty(expenses)}">
+                <input type="text" id="searchInput" class="search-input"
+                       placeholder="Search expenses by title or category...">
             </div>
 
             <div class="empty-state" th:if="${#lists.isEmpty(expenses)}">
@@ -92,8 +105,9 @@
                             <th class="text-center">Action</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr th:each="expense : ${expenses}">
+                    <tbody id="expenseTableBody">
+                        <tr th:each="expense : ${expenses}"
+                            th:attr="data-title=${expense.title},data-category=${expense.category},data-amount=${expense.amount}">
                             <td th:text="${expense.expenseDate}">2026-12-31</td>
                             <td class="cell-title" th:text="${expense.title}">Lunch</td>
                             <td>
@@ -104,13 +118,18 @@
                             <td class="text-center">
                                 <a th:href="@{/delete/{id}(id=${expense.id})}"
                                    class="btn-delete"
-                                   onclick="return confirm('Delete this expense?');">Delete</a>
+                                   onclick="return confirmDelete();">Delete</a>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+                <div class="empty-state" id="noSearchResults" style="display: none; margin-top: 12px;">
+                    <p>No matching expenses found.</p>
+                </div>
             </div>
         </section>
     </div>
+
+    <script th:src="@{/js/script.js}"></script>
 </body>
 </html>
