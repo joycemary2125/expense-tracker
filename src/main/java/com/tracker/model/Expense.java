@@ -32,15 +32,19 @@ public class Expense {
     @Column(name = "expense_date", nullable = false)
     private LocalDate expenseDate;
 
+    @Column(name = "user_id")
+    private Long userId;
+
     public Expense() {
         this.expenseDate = LocalDate.now();
     }
 
-    public Expense(String title, BigDecimal amount, String category, LocalDate expenseDate) {
+    public Expense(String title, BigDecimal amount, String category, LocalDate expenseDate, Long userId) {
         this.title = title;
         this.amount = amount;
         this.category = category;
         this.expenseDate = expenseDate;
+        this.userId = userId;
     }
 
     public Long getId() {
@@ -81,5 +85,13 @@ public class Expense {
 
     public void setExpenseDate(LocalDate expenseDate) {
         this.expenseDate = expenseDate;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

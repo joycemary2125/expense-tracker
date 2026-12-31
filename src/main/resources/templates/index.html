@@ -8,10 +8,14 @@
 </head>
 <body>
     <div class="container">
-        <header class="header">
+        <header class="header header-flex">
             <div>
                 <h1>Expense &amp; Daily Budget Tracker</h1>
                 <p class="subtitle">Track your daily spending cleanly and simply.</p>
+            </div>
+            <div class="user-bar">
+                <span class="user-greeting" th:text="${'Hi, ' + userName + '!'}">Hi, User!</span>
+                <a th:href="@{/logout}" class="btn-logout">Logout</a>
             </div>
         </header>
 

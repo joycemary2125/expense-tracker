@@ -6,10 +6,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
  * Automatically gives us save(), findAll(), findById(), deleteById() for MySQL.
+ * Queries are scoped to the logged-in userId so each user only sees their own expenses.
  */
 public interface ExpenseRepository extends JpaRepository<Expense, Long> {
 
-    List<Expense> findAllByOrderByExpenseDateDescIdDesc();
+    List<Expense> findByUserIdOrderByExpenseDateDescIdDesc(Long userId);
 
-    List<Expense> findByCategoryOrderByExpenseDateDescIdDesc(String category);
+    List<Expense> findByUserIdAndCategoryOrderByExpenseDateDescIdDesc(Long userId, String category);
 }
