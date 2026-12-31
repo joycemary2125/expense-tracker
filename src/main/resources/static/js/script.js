@@ -153,6 +153,23 @@ function confirmDelete() {
     return confirm("Are you sure you want to delete this expense?");
 }
 
+// 4. Show / Hide password eye button toggle
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (!input) {
+        return;
+    }
+    if (input.type === "password") {
+        input.type = "text";
+        btn.style.opacity = "1";
+        btn.title = "Hide password";
+    } else {
+        input.type = "password";
+        btn.style.opacity = "0.6";
+        btn.title = "Show password";
+    }
+}
+
 function escapeHtml(text) {
     const div = document.createElement("div");
     div.textContent = text;

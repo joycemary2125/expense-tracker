@@ -28,6 +28,12 @@ public class User {
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
+    @Column(name = "security_question", length = 200)
+    private String securityQuestion;
+
+    @Column(name = "security_answer_hash", length = 255)
+    private String securityAnswerHash;
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
@@ -35,10 +41,12 @@ public class User {
         this.createdAt = LocalDateTime.now();
     }
 
-    public User(String name, String email, String passwordHash) {
+    public User(String name, String email, String passwordHash, String securityQuestion, String securityAnswerHash) {
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
+        this.securityQuestion = securityQuestion;
+        this.securityAnswerHash = securityAnswerHash;
         this.createdAt = LocalDateTime.now();
     }
 
@@ -72,6 +80,22 @@ public class User {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public String getSecurityQuestion() {
+        return securityQuestion;
+    }
+
+    public void setSecurityQuestion(String securityQuestion) {
+        this.securityQuestion = securityQuestion;
+    }
+
+    public String getSecurityAnswerHash() {
+        return securityAnswerHash;
+    }
+
+    public void setSecurityAnswerHash(String securityAnswerHash) {
+        this.securityAnswerHash = securityAnswerHash;
     }
 
     public LocalDateTime getCreatedAt() {
