@@ -130,6 +130,13 @@ function setupFormValidation() {
         if (errorBox) {
             errorBox.style.display = "none";
         }
+
+        // Prevent duplicate entries if the user double-clicks "Add Expense"
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Adding...";
+        }
     });
 }
 
