@@ -1,6 +1,6 @@
 # Simple Expense & Daily Budget Tracker
 
-A beginner-friendly full-stack web app built with **Java (Spring Boot)**, **HTML**, **CSS**, and **MySQL**.
+A beginner-friendly full-stack web app built with **Java (Spring Boot)**, **HTML**, **CSS**, **Javascript**,and **MySQL**.
 
 ## Folder Structure
 - `pom.xml` — Maven dependencies (Spring Web, Thymeleaf, JPA, MySQL)
